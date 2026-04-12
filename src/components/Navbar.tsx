@@ -193,7 +193,9 @@ export default function Navbar() {
               {/* Submenu horizontal - ORIGINAL COM ÍCONES */}
               <div className="hidden md:block border-t border-[oklch(0.2_0_0)] bg-[oklch(0.08_0_0)] h-16">
                 <div className="flex items-center gap-1 overflow-x-auto py-2 scrollbar-hide">
-                  {submenuCategories.map((cat) => {
+                  {submenuCategories
+  .filter((cat) => cat.name !== "Modificadores")
+  .map((cat) => {
                     const Icon = cat.icon;
                     return (
                       <Link
@@ -242,7 +244,9 @@ export default function Navbar() {
               </div>
               {/* Mobile categories */}
               <div className="pt-4 grid grid-cols-3 gap-2">
-                {submenuCategories.map((cat) => {
+                {submenuCategories
+  .filter((cat) => cat.name !== "Modificadores")
+  .map((cat) => {
                   const Icon = cat.icon;
                   return (
                     <Link
