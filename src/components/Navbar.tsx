@@ -48,7 +48,11 @@ const navLinks = [
   { name: "Locação", href: "/catalogo", hasDropdown: true },
   { name: "Produção", href: "/producao" },
 ];
-
+const getDisplayCategoryName = (name: string) => {
+  if (name === "Wireless") return "Transmissores";
+  if (name === "Luz") return "Iluminação";
+  return name;
+};
 export default function Navbar() {
   const { items } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -126,7 +130,7 @@ export default function Navbar() {
                           <div className="flex flex-col">
                             {dropdownCategories.map((cat) => (
                               <Link
-                                key={cat.name}
+                                key={getDisplayCategoryName(cat.name).toUpperCase()}
                                 href={cat.href}
                                 className="px-4 py-3 text-white font-bold transition-transform duration-100 text-sm tracking-wide text-center"
                                 onMouseEnter={(e) => {
@@ -144,7 +148,7 @@ export default function Navbar() {
                                   e.currentTarget.style.fontWeight = 'bold';
                                 }}
                               >
-                                {cat.name}
+                                {getDisplayCategoryName(cat.name).toUpperCase()}
                               </Link>
                             ))}
                           </div>
@@ -193,13 +197,13 @@ export default function Navbar() {
                     const Icon = cat.icon;
                     return (
                       <Link
-                        key={cat.name}
+                        key={getDisplayCategoryName(cat.name).toUpperCase()}
                         href={cat.href}
                         className="flex items-center gap-2 px-4 py-2 text-white hover:text-white hover:bg-[oklch(0.12_0_0)] transition-all whitespace-nowrap text-sm rounded hover:scale-105"
                       >
                         <Icon className="w-7 h-7 transition-transform duration-150 hover:scale-125" />
                         <span style={{ fontFamily: 'Oswald, sans-serif' }} className="uppercase tracking-wide font-semibold">
-                          {cat.name}
+                          {getDisplayCategoryName(cat.name).toUpperCase()}
                         </span>
                       </Link>
                     );
@@ -242,13 +246,13 @@ export default function Navbar() {
                   const Icon = cat.icon;
                   return (
                     <Link
-                      key={cat.name}
+                      key={getDisplayCategoryName(cat.name).toUpperCase()}
                       href={cat.href}
                       className="flex flex-col items-center gap-1 p-3 bg-[oklch(0.1_0_0)] rounded border border-[oklch(0.18_0_0)]"
                     >
                       <Icon className="w-8 h-8 text-[oklch(0.45_0.25_25)] transition-transform duration-300 hover:scale-125" />
                       <span className="text-[0.6rem] uppercase tracking-wider text-[oklch(0.7_0_0)]" style={{ fontFamily: 'Oswald, sans-serif' }}>
-                        {cat.name}
+                        {getDisplayCategoryName(cat.name).toUpperCase()}
                       </span>
                     </Link>
                   );
